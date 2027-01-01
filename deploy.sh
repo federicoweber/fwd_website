@@ -6,6 +6,7 @@
 #   fwd_website       -> https://federicoweber.com/
 #   md_labels_maker   -> https://federicoweber.com/projects/md_labels/
 #   spotify_recorder  -> https://federicoweber.com/projects/md_recorder/
+#   odometer          -> https://federicoweber.com/projects/odometer/
 #
 # Each sub-project is built with its Vite `base` set to the sub-path (so asset
 # URLs resolve correctly), then its dist/ is copied into the main site's
@@ -66,6 +67,10 @@ build_subproject spotify_recorder md_recorder \
   VITE_SPOTIFY_CLIENT_ID=7ba2eaae74b34bd2893189fbc03d4d1a \
   VITE_SPOTIFY_REDIRECT_URI=https://federicoweber.com/projects/md_recorder/
 
+# Offline-first GPS dashboard. Relative assets and the PWA service worker
+# are scoped to /projects/odometer/.
+build_subproject odometer odometer
+
 # Old slugs: leave a redirect page behind so previously shared links keep working.
 redirect_stub() {
   local from="$1" to="$2"
@@ -94,3 +99,4 @@ echo "==> done"
 echo "    https://federicoweber.com/"
 echo "    https://federicoweber.com/projects/md_labels/"
 echo "    https://federicoweber.com/projects/md_recorder/"
+echo "    https://federicoweber.com/projects/odometer/"
