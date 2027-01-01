@@ -43,12 +43,15 @@ copied into `dist/projects/<slug>/`, so it ships in the same commit:
 | ------------------ | ----------------------------------------------------- |
 | `md_labels_maker`  | `https://federicoweber.com/projects/minidisc-labels/` |
 | `spotify_recorder` | `https://federicoweber.com/projects/album-sequencer/` |
+| `odometer`         | `https://federicoweber.com/projects/odometer/` |
 
 The Spotify build bakes in the app's Client ID (a public PKCE identifier, not a
 secret) and the production redirect URI. For login to work, the Spotify
 dashboard must list `https://federicoweber.com/projects/album-sequencer/` as a
 redirect URI, and — until the app has Extended Quota Mode — each user's email
-must be allowlisted there (max 25). To add or rename a sub-project, edit the
+must be allowlisted there (max 25). The Odometer PWA is built from the sibling `odometer` checkout (`federicoweber/odometer`). Its relative assets, web manifest, and service worker are scoped to `/projects/odometer/`; the published app is public, and vehicle data is stored on the user's device. A first-time installation requires HTTPS and access to the app shell. 
+
+To add or rename a sub-project, edit the
 `build_subproject` calls in `deploy.sh`.
 
 ---
